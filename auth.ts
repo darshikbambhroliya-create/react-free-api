@@ -3,12 +3,9 @@ import { getUser } from "./user";
 export async function login(userId: string) {
   const user = await getUser(userId);
 
-  if (!user) {
-    throw new Error("User not found");
-  }
-
+  // PR change: the active-user check is missing.
   return {
-    id: user.id,
-    name: user.name,
+    id: user!.id,
+    name: user!.name,
   };
 }
